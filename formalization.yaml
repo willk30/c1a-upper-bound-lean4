@@ -1,0 +1,174 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper bound C1a <= 1.50266461343936 for Tao's Sidon autocorrelation constant via a 262144-step witness"
+  description: >-
+    Lean 4 formalization of the upper bound
+    C1a <= 24440309691768679463247675392 / 16264647129627086646956500225
+    = 1.5026646134393598... (and its rounding C1a <= 1.502664613439360) for
+    Terence Tao's Optimization Constant 1a, the Sidon-set autocorrelation
+    constant. The statement surface in Challenge.lean uses only canonical
+    Mathlib and reproduces verbatim the definition Constant1a.C1a of
+    google-deepmind/formal-conjectures (FormalConjectures/OptimizationConstants/1a.lean,
+    commit 9097e2f90e66). The proof evaluates one explicit nonnegative step
+    function with N = 262144 equal steps on [-1/4, 1/4] and integer heights at
+    most 10^12 (sum S = 637664628343675). A measure-theoretic bridge shows
+    C1a <= 2 N M / S^2 whenever every discrete autoconvolution value of the
+    heights is at most M. The heights are stored as the base-2^99 digits of one
+    natural number A. With M = 1165404781902727101480850, Lean's kernel checks by
+    decide +kernel that adding 2^98 - 1 - M to every digit of A * A sets no
+    guard bit, which bounds every autoconvolution value by M, and that
+    A mod (2^99 - 1) = S. Only the standard axioms propext, Quot.sound and
+    Classical.choice are used.
+  authors:
+    - "Will Kirschenman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Will Kirschenman"
+
+classification:
+  arxiv:
+    - "math.CA"
+    - "math.CO"
+  msc2020:
+    - "42A85"
+    - "26D15"
+    - "11B30"
+    - "05B10"
+
+sources:
+  - title: "262,144-step upper bound certificate, dual exact checkers, and Lean 4 formalization for C1a"
+    authors:
+      - "Will Kirschenman"
+    id: "https://github.com/willk30/optimization-certificates/tree/c1ead4cfdde623a57d3a60f8b8abe56337095927/c1a-upper"
+    type: "other"
+    location: "https://github.com/willk30/optimization-certificates/tree/c1ead4cfdde623a57d3a60f8b8abe56337095927/c1a-upper"
+    relationship: "adapts"
+    author_endorsement: "participated"
+    note: >-
+      The same author's earlier certificate ([Kir2026] in Tao's table): the witness
+      witness_262144_v3.json (SHA-256
+      3d395c6a3ce7616d2ff4360b3e78484663a8a0f28bdf7ec641b4875ab6908775), two
+      independent exact integer verifiers, and a Lean 4.33.1 proof against
+      formal-conjectures. This repository ports that proof to a standalone Lean
+      v4.36.0 / Mathlib project with the same witness, a compact data encoding,
+      and a certificate that the bundled NanoDa kernel checks quickly.
+  - title: "Certified 262,144-step upper bound and Lean 4.35.0-rc2 formalization for C1a"
+    authors:
+      - "Josh Hurst"
+    id: "https://github.com/josh-hurst/c1a-n262144-lean/tree/4a317a4f5819308ed7fbb91332a78479e9554ae6"
+    type: "other"
+    location: "https://github.com/josh-hurst/c1a-n262144-lean/tree/4a317a4f5819308ed7fbb91332a78479e9554ae6"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Earlier upper bound 30550410444162607556776689664 / 20330824246169453284105633005
+      = 1.5026646275749806... (teorth/optimizationproblems pull request 408). The
+      witness formalized here was refined numerically from the heights Hurst
+      published; the formal proof here is separate.
+  - title: "Optimization constant 1a (Autocorrelation constant related to Sidon sets)"
+    contributors:
+      - name: "Terence Tao"
+        role: "catalogue maintainer and problem curator"
+    id: "https://teorth.github.io/optimizationproblems/constants/1a.html"
+    type: "web discussion"
+    location: "https://teorth.github.io/optimizationproblems/constants/1a.html"
+    relationship: "background"
+    note: >-
+      Catalogue that defines C1a and lists the best known bounds, including this
+      bound as [Kir2026].
+  - title: "Improved bounds on the supremum of autoconvolutions"
+    authors:
+      - "Máté Matolcsi"
+      - "Carlos Vinuesa"
+    id: "https://arxiv.org/abs/0907.1379"
+    type: "paper"
+    location: "Journal of Mathematical Analysis and Applications 372(2) (2010), 439-447"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Section 2 justifies the square-integrable formulation of C1a used by the
+      formal definition; the paper also introduced step-function upper bounds.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/OptimizationConstants/1a.lean"
+    relationship: "adapts"
+    note: >-
+      Source of the definition Constant1a.C1a, reproduced verbatim (docstring and
+      body) in Challenge.lean and C1aUpper/Defs.lean without the
+      optimization_constant attribute, which needs FormalConjecturesUtil.
+  - id: "https://github.com/willk30/optimization-certificates/tree/c1ead4cfdde623a57d3a60f8b8abe56337095927/c1a-upper/lean/C1aUpper"
+    relationship: "supersedes"
+    note: >-
+      The earlier Lean 4.33.1 proof of the same bound by the same author, which
+      imports formal-conjectures directly. Its step-function bridge (Analytic.lean)
+      and Kronecker lemmas are reused here; its 4.5 MB data file and its
+      division-based digit checks are replaced.
+  - id: "https://github.com/josh-hurst/c1a-n262144-lean/tree/4a317a4f5819308ed7fbb91332a78479e9554ae6"
+    relationship: "independent"
+    note: "Independent Lean 4 formalization of the weaker 262144-step bound of pull request 408."
+
+status:
+  scope: >-
+    Complete proof of Constant1a.c1a_le_exact
+    (C1a <= 24440309691768679463247675392 / 16264647129627086646956500225) and
+    Constant1a.c1a_le_1502664613439360 (C1a <= 1502664613439360 / 10^15), exported
+    by Solution.lean, with no sorry outside Challenge.lean and only Lean's
+    standard axioms. The witness enters the proof only as the number A built from
+    the chunks in C1aUpper/Data0.lean to Data3.lean. scripts/verify_data.py
+    checks outside Lean that these chunks decode to exactly the heights of the
+    published witness file.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+
+automation:
+  methods:
+    - method: "agent"
+  notes: >-
+    Prepared with AI assistance; reviewed by Will Kirschenman.
+
+fidelity:
+  divergences: >-
+    None known. Constant1a.C1a matches FormalConjectures/OptimizationConstants/1a.lean
+    at commit 9097e2f90e66 verbatim, apart from the omitted optimization_constant
+    attribute, and agrees with the square-integrable formulation of
+    Matolcsi-Vinuesa (2010, Section 2) and Tao's catalogue. The rounded theorem
+    states 1502664613439360 / 10^15, which is larger than the exact bound
+    1.50266461343935982...
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    Checked locally on Lean v4.36.0 / Mathlib v4.36.0 (lake build, standard axioms
+    only, lake comparator with Lean and NanoDa, and independent witness verification)
+    with AI-assisted review; no independent human referee report yet.
+
+alignment:
+  namespace: "Constant1a"
+  statements:
+    - source: "Tao's Optimization constant 1a: upper bound C1a <= 1.5026646134393598... ([Kir2026], exact rational)"
+      lean: "Constant1a.c1a_le_exact"
+      module: "Solution"
+      status: "proved"
+      note: "Proves C1a <= 24440309691768679463247675392 / 16264647129627086646956500225 from C1aUpper.c1a_upper_exact."
+    - source: "Tao's Optimization constant 1a: upper bound C1a <= 1.502664613439360 ([Kir2026], as printed in the table)"
+      lean: "Constant1a.c1a_le_1502664613439360"
+      module: "Solution"
+      status: "proved"
+      note: "Proves C1a <= 1502664613439360 / 1000000000000000 from C1aUpper.c1a_upper_decimal."
+    - source: "Step-function bound C1a <= 2 N M / S^2"
+      lean: "C1aUpper.C1a_le_of_steps"
+      module: "C1aUpper.Analytic"
+      status: "proved"
+      note: "For heights a on N equal steps with every discrete autoconvolution value at most M and sum at least S0 > 0."
+
+acknowledgements: >-
+  Lean 4, Mathlib, google-deepmind/formal-conjectures, Terence Tao's optimization
+  constants catalogue, Josh Hurst's published 262144-step heights, and the
+  Palomar registry's template and checkers.
